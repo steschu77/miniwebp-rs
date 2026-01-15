@@ -1,13 +1,11 @@
 // WEBP decompression API.
 use super::vp8::Vp8Decoder;
 use super::vp8::Frame;
-use std::io::{self};
 use std::ops::Range;
 
 // ----------------------------------------------------------------------------
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Error {
-    IoError(io::Error),
     InvalidSignature,
     ChunkHeaderInvalid([u8; 4]),
     ChunkMissing,
@@ -49,13 +47,6 @@ impl std::fmt::Display for Error {
 
 // ----------------------------------------------------------------------------
 impl std::error::Error for Error {}
-
-// ----------------------------------------------------------------------------
-impl From<io::Error> for Error {
-    fn from(err: io::Error) -> Self {
-        Error::IoError(err)
-    }
-}
 
 // ----------------------------------------------------------------------------
 impl From<std::array::TryFromSliceError> for Error {
